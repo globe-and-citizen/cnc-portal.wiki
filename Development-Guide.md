@@ -78,10 +78,10 @@ Typescript; Tailwinds/Daisy UI; Polygon/Eth/Solidity; Vue.js; Node.js; Prisma; P
 
 # Proposed Phases of Development
 The following phases represent slivers of functionality that can be developed serially.
+
     i. Crypto Tips rebuilt using updated Figma design phase:
         a. Function: A Founder is able to create a team, assign Tokens (arbitrarily at this time), and declared Pay. Use the arbitrarily distributed Payroll Tokens to calculate a “tip.”
         b. Key Action: Ravi will use a random number generator to arbitrarily assign every team member Payroll Tokens that Ravi will then use to calculate a tip to be paid to the team via the UpWork bonus mechanism.
- 
     ii. Contract SHER Tokens phase:
         a. Function: Founder(s) is/are able to mint SHER Tokens and write / sign contracts that distribute SHER Tokens to Employees / Partners / Investors according to agreed upon terms.
         b. Key Action: Ravi will use a random number generator to arbitrarily assign every team member SHER Tokens which I will then use to calculate a dividend pay out made to the team using the UpWork bonus mechanism.
