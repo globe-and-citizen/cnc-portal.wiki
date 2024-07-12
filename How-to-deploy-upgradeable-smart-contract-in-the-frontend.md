@@ -6,7 +6,12 @@
 * Upgradeable Proxy abi
   * In cnc-portal we can get it from `contract/ignition/deployments/chain-11155111/artifacts/BankProxyModule#TransparentUpgradeableProxy.json` and change the `chain-11155111` to your desired chainId. after that, we can get the value in `abi`
 * Upgradeable Proxy bytecode
-  * In cnc-portal we can get it from `contract/ignition/deployments/chain-11155111/artifacts/BankProxyModule#TransparentUpgradeableProxy.json` and change the `chain-11155111` to your desired chainId. after that, we can get the value in `deployedBytecode`
+  * In cnc-portal we can get it by going into the `/contract` folder then open up a terminal and type `npx hardhat console` this will open a hardhat console, and then we write something like: 
+```typescript
+const proxyFactory = await ethers.getContractFactory("TransparentUpgradeableProxy")
+proxyFactory.bytecode
+```
+we can copy the bytecode that printed after we write the syntax above
 
 ## How to deploy in the frontend
 1. Store the value of the implementation contract address, In this case, I store it on `.env`
@@ -52,10 +57,11 @@ export const PROXY_BYTECODE =
   private async deployBankContract(): Promise<string> {
     // this.web3Library basically an abstraction of ethersJs library
     const proxyFactory = await this.web3Library.getFactoryContract(PROXY_ABI, PROXY_BYTECODE)
+    const bankImplementation = await this.web3Library.getFactoryContract(BANK_ABI, BANK_BYTECODE) // Another way to do it by using implementation address and bank ABI
     const proxyDeployment = await proxyFactory.deploy(
       BANK_IMPL_ADDRESS,
       await this.web3Library.getAddress(), // address of the user that connect to our DApp
-      '0x'
+      bankImplementation.interface.encodeFunctionData('initialize', [TIPS_ADDRESS]) // If we don't have any initialize function then we can just pass it `0x`
     )
     const proxy = await proxyDeployment.waitForDeployment()
     await proxyDeployment.waitForDeployment()
@@ -64,7 +70,7 @@ export const PROXY_BYTECODE =
   }
 ```
 
-> Proxy contract needs implementation contract address, initialOwner, and the data (in this case we don't use it so we pass it as '0x'), As we can see Openzeppelin TransparentUpgradeableProxy constructor needs 3 arguments
+> Proxy contract needs implementation contract address, initialOwner, and the data is a initialize function signature that we can pass if we have initialize function in our implementation contract, As we can see Openzeppelin TransparentUpgradeableProxy constructor needs 3 arguments
 > ```solidity
 > /**
 >  * @dev Initializes an upgradeable proxy managed by an instance of a {ProxyAdmin} with an `initialOwner`,
