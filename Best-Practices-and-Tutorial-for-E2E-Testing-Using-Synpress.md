@@ -132,3 +132,8 @@ expect(await page.textContent('[data-test="toast-container"]')).toContain('Team 
 ```
 - Simulates user interaction for adding a new team and verifies success feedback.
 
+
+## Key Takeaways
+- Follow best practices like using fixtures, mocking APIs, and grouping tests.
+- Write tests that handle various states: loading, success, error, and empty states.
+
