@@ -77,6 +77,7 @@ The test suite has three primary sections:
 2. Add Team Tests:
 - Simulate adding a new team.
 - Verify the success message.
+- Simulate error validation
 3. Reusable Fixtures:
 - Set up login and API routes.
 
