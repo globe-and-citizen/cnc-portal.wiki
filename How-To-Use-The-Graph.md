@@ -1,13 +1,22 @@
+# Overview
+This wiki shows how to use the Graph protocol on the CNC Portal. It offers options for either using the Graph Studio or running a local Graph node or both, you can choose the one that suits your preference. The [Setup your environment for the Graph](https://github.com/globe-and-citizen/cnc-portal/wiki/How-To-Use-The-Graph/_edit#set-up-your-environment-for-the-graph) includes all inclusive instructions without regard for preferred set-up.
+
 # Set up your environment for the Graph
-1. Create an account on the Graph Studio dApp by connecting your wallet at https://thegraph.com/studio/
-2. Create a subgraph in the Graph Studio by clicking on `Create a Subgraph` and give it a name (slug) of your choice
-3. Install the Graph CLI globally on your system
+### Step 1: Create an account 
+Create an account on the Graph Studio dApp by connecting your wallet at https://thegraph.com/studio/
+### Step 2: Create a subgraph 
+Create a subgraph in the Graph Studio by clicking on the `Create a Subgraph` button and give it a name (slug) of your choice
+### Step 3: Install the Graph CLI 
+Install the Graph CLI globally on your system.  
 
 ```sh
 npm install -g @graphprotocol/graph-cli@latest
 ```
 
-4. Authenticate your subgraph for the Graph Studio on your system. You can get your deploy key from your subgraph page in the Graph Studio
+**NB:** As of writing the Graph CLI requires **Node.js version 20.18.1** and upwards so make sure you're using the latest version.
+
+### Step 4: Authenticate your subgraph 
+Authenticate your subgraph for the Graph Studio on your system. You can get your deploy key from your subgraph page in the Graph Studio
 
 ![Subgraph Deploy Key](https://thegraph.com/docs/_next/static/media/subgraph-studio-deploy-key.29531055.jpg)
 
@@ -15,7 +24,9 @@ npm install -g @graphprotocol/graph-cli@latest
 graph auth <YOUR_DEPLOY_KEY>
 ```
 # Deploying the subgraph
-To deploy using the current network specified in `subgraph.yaml` use 
+## Deploying to the Graph Studio
+### Step 1: Build the subgraph artifacts
+To build for deploying using the current network specified in `subgraph.yaml` use 
 
 ```sh
 graph codegen && graph build
@@ -29,7 +40,7 @@ graph codegen && graph build --network <NETWORK_NAME>
 
 **NB:** <NETWORK_NAME> is a name that is set and in the `networks.json` file located at the root of `the-graph` folder
 
-## Deploying to the Graph Studio
+### Step 2: Deploy the subgraph
 To deploy to the Graph Studio use
 
 ```sh
@@ -70,4 +81,53 @@ After that you can run the Graph Node
 docker-compose up
 ```
 
-Step 4: Build the subgraph artifacts
+### Step 4: Deploy contracts to localhost
+When testing on localhost you need to deploy the CNC contracts including the mock USDC and USDT contracts deterministically using the deploy script located at `contract/deploy.sh` and update the deployed addresses.
+
+```sh
+./deploy localhost mock
+cd ../app
+npm run git:ignore-locally
+cd ../contract
+npm run moveConstants
+```
+
+### Step 4: Build the subgraph artifacts
+You need build the subgraph artifacts the same as when you're deploying to Subgraph Studio
+
+```sh
+graph codegen && graph build --network localhost
+```
+
+### Step 5: Create and deploy the subgraph
+Next step is to and deploy the subgraph to the local Graph Node. Start by creating the subgraph.
+
+```sh
+yarn create-local
+```
+
+Then deploy the subgraph
+
+```sh
+yarn deploy-local
+```
+
+# Querying the subgraph
+## Querying in the front-end
+In order for the application to be able to query the Graph and get data you need to set the `VITE_APP_SUBGRAPH_ENDPOINT` variable in the `.env` in the `app` folder.
+
+If you deployed to the Graph Studio the endpoint URL is located in `Endpoint` tab of your subgraph
+
+```sh
+VITE_APP_SUBGRAPH_ENDPOINT=https://api.studio.thegraph.com/query/<ID>/<YOUR_SUBGRAPH_NAME>/version/latest
+```
+
+If you deployed to localhost the HTTP query URL is supplied when you deploy the subgraph at [Step 5](https://github.com/globe-and-citizen/cnc-portal/wiki/How-To-Use-The-Graph/_edit#step-5-create-and-deploy-the-subgraph) of **Deploy to Localhost**
+
+```sh
+VITE_APP_SUBGRAPH_ENDPOINT=http://localhost:8000/subgraphs/name/test-the-graph
+```
+
+## The Graph playground
+If you deployed to the Graph Studio you'll find the `Playground` tab of your subgraph on the Graph Studio. If you deployed to localhost it will be located at `http://localhost:8000/subgraphs/name/test-the-graph/graphql`
+
