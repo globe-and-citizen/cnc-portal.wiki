@@ -63,6 +63,4 @@ Adding a required field without a default value to a populated database is risky
 ### 📚 Resources
 
 * 📘 [Defining a Default Value – Prisma Docs](https://www.prisma.io/docs/orm/prisma-schema/data-model/models#defining-a-default-value)
-* 📘 [Prisma Migrate – Overview](https://www.prisma.io/docs/orm/migrating)
-* 📘 [How to Safely Change a Field to Required – Prisma GitHub Discussions](https://github.com/prisma/prisma/discussions/4279)
 * 📘 [Prisma Schema Reference](https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference)
